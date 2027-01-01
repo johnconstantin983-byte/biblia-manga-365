@@ -1,5 +1,6 @@
 // Narración original de estudio; no sustituye la lectura del texto bíblico.
 // Guía para las hojas narrativas de futuras jornadas:
+// - No mencionar denominaciones ni instituciones religiosas en las hojas narrativas y de reflexión ni en encabezados o etiquetas de fuentes; conserva citas bíblicas y enlaces verificados.
 // - Novela épica original en español: paisajes, camino, tensión y tono sereno; sin imitar voces, tramas ni mitologías de otros autores.
 // - Solo hechos de las fuentes registradas de estudio. Nada de sucesos, doctrinas, magia ni pensamientos inventados como ciertos.
 // - Diálogo bíblico: paráfrasis señalada y con referencia, nunca cita inventada. Palabras de Jehová en discurso indirecto o paráfrasis referenciada; no personificarlo.
