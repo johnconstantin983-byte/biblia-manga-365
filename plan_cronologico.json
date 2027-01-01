@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fuente": "Personal Bible Trainer (plan anual cronológico elegido por el propietario)",
+  "regla": "Solo referencias verificadas por el propietario. No inferir días ausentes ni usar calendarios distintos. Si un día no figura, BLOCKED.",
+  "dias": [
+    {
+      "dia": 1,
+      "citas": "Génesis 1:1 – 3:24",
+      "orden": [
+        "Génesis 1:1–3:24"
+      ],
+      "estado": "CONFIRMADO"
+    },
+    {
+      "dia": 2,
+      "citas": "Génesis 4:1–26; Génesis 5:1–32; 1 Crónicas 1:1–4; Génesis 6:1–22",
+      "orden": [
+        "Génesis 4:1–26",
+        "Génesis 5:1–32",
+        "1 Crónicas 1:1–4",
+        "Génesis 6:1–22"
+      ],
+      "estado": "CONFIRMADO"
+    }
+  ]
+}
