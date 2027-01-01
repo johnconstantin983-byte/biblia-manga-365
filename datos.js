@@ -44,5 +44,54 @@ const BIBLE_CHRONICLE = [
         "url": "https://www.jw.org/es/biblioteca/libros/Apocalipsis-se-acerca-su-magn%C3%ADfica-culminaci%C3%B3n/El-tema-principal-de-la-Biblia/"
       }
     ]
+  },
+  {
+    "dia": 2,
+    "citas": "G\u00e9nesis 4:1\u201326; G\u00e9nesis 5:1\u201332; 1 Cr\u00f3nicas 1:1\u20134; G\u00e9nesis 6:1\u201322",
+    "titulo": "La tierra y las huellas",
+    "epoca": "Desde las primeras generaciones fuera de Ed\u00e9n hasta los preparativos de No\u00e9 antes del Diluvio",
+    "hojas": [
+      {
+        "titulo": "Hoja I \u2014 Lo que la tierra no pudo ocultar",
+        "contenido": "<p>Fuera de Ed\u00e9n, Eva tuvo a Ca\u00edn y reconoci\u00f3 la ayuda de Jehov\u00e1. Despu\u00e9s naci\u00f3 Abel. Uno aprendi\u00f3 a cultivar la tierra; el otro, a cuidar ovejas. Los dos ofrecieron a Jehov\u00e1 algo de su trabajo: Ca\u00edn, frutos del suelo; Abel, algunas de las primeras cr\u00edas de su reba\u00f1o.</p><p>Jehov\u00e1 aprob\u00f3 a Abel y su ofrenda, pero no aprob\u00f3 a Ca\u00edn ni lo que hab\u00eda presentado. Ca\u00edn se enfureci\u00f3. Jehov\u00e1 le mostr\u00f3 que a\u00fan pod\u00eda corregir su conducta. La advertencia dejaba espacio para una decisi\u00f3n. Ca\u00edn pod\u00eda reconocer su enojo sin dejar que este decidiera por \u00e9l. Pero llev\u00f3 a Abel al campo y all\u00ed lo mat\u00f3.</p><p>Cuando Jehov\u00e1 pregunt\u00f3 por Abel, Ca\u00edn neg\u00f3 saber d\u00f3nde estaba y puso en duda que debiera cuidar de su hermano. Jehov\u00e1 habl\u00f3 de la sangre de Abel como de una voz que sal\u00eda del suelo. La tierra ya no sostendr\u00eda a Ca\u00edn como antes, y \u00e9l vivir\u00eda como fugitivo. Ca\u00edn temi\u00f3 que lo mataran. Jehov\u00e1 estableci\u00f3 una se\u00f1al para protegerlo. La se\u00f1al no revoc\u00f3 la sentencia ni devolvi\u00f3 a Abel; puso un l\u00edmite a la represalia.</p><p>Al este de Ed\u00e9n, Ca\u00edn empez\u00f3 a construir una ciudad y le dio el nombre de su hijo Enoc. Entre sus descendientes hubo quienes criaron ganado, tocaron instrumentos o trabajaron el metal. Lamec, de esa misma familia, se jact\u00f3 ante sus dos esposas de haber matado y habl\u00f3 de una venganza desmesurada. Aprender a hacer cosas nuevas no ense\u00f1aba, por s\u00ed solo, a tratar mejor al pr\u00f3jimo.</p><p>Eva tuvo otro hijo, Set, y relacion\u00f3 su nacimiento con la p\u00e9rdida de Abel. M\u00e1s tarde, Set fue padre de En\u00f3s. G\u00e9nesis se\u00f1ala que en ese tiempo la gente empez\u00f3 a invocar el nombre de Jehov\u00e1.</p>",
+        "imagenRuta": "imagenes/dia2_1.png",
+        "imagenPrompt": "Full-color seinen manga illustration, realistic ink linework, restrained earth tones, cinematic morning light. Wide view of two adult brothers in modest garments bringing offerings: Cain with produce from the soil, Abel with firstborn lambs from his flock. Cultivated ground gives way to open pasture. Quiet and dignified, no violence, no blood, no depiction of Jehovah, no text, no lettering, no speech bubbles, 16:9 aspect ratio."
+      },
+      {
+        "titulo": "Hoja II \u2014 Lo que guardan los nombres",
+        "contenido": "<p>G\u00e9nesis 5 vuelve al principio: Jehov\u00e1 hizo al ser humano a su semejanza y bendijo al hombre y a la mujer. Desde Ad\u00e1n, el registro sigue la l\u00ednea de Set. Anota nacimientos, vidas largas y muertes. Aun cuando una vida se extend\u00eda durante siglos, el registro acababa una y otra vez por anotar su fin.</p><p>Entre esos nombres aparece Enoc, hijo de Jared, distinto del hijo de Ca\u00edn. Lo distingue su fidelidad, no la duraci\u00f3n de su vida. G\u00e9nesis dice que nadie volvi\u00f3 a verlo porque Jehov\u00e1 lo tom\u00f3, sin describir la escena.</p><p>Matusal\u00e9n, hijo de Enoc, fue padre de otro Lamec. Este llam\u00f3 No\u00e9 a su hijo y expres\u00f3 la esperanza de que trajera alivio al trabajo penoso del suelo. G\u00e9nesis cierra el registro con los tres hijos de No\u00e9: Sem, Cam y Jafet.</p><p>Al abrir 1 Cr\u00f3nicas, encontramos la misma l\u00ednea, sin edades ni relatos. Arranca con Ad\u00e1n y pasa por Set y En\u00f3s. Contin\u00faa con Quen\u00e1n y Mahalalel hasta Jared, el padre de Enoc. Por Matusal\u00e9n y Lamec llega a No\u00e9 y a sus tres hijos. Los cuatro vers\u00edculos no a\u00f1aden una escena: conservan en pocos nombres el v\u00ednculo entre las primeras generaciones y la familia de No\u00e9.</p>",
+        "imagenRuta": "imagenes/dia2_2.png",
+        "imagenPrompt": "Full-color seinen manga illustration, realistic ink linework, cinematic dawn light and warm muted colors. A symbolic view of Enoch son of Jared walking alone on an earthen path among low hills, wearing a simple modest garment. Emphasize steady pace and quiet landscape, not a supernatural event. No depiction of Jehovah, no divine figure or silhouette, no text, no lettering, no speech bubbles, 16:9 aspect ratio."
+      },
+      {
+        "titulo": "Hoja III \u2014 Antes de que lleguen las aguas",
+        "contenido": "<p>G\u00e9nesis 6 vuelve a la \u00e9poca de No\u00e9. La poblaci\u00f3n aument\u00f3 y los hijos del Dios verdadero, identificados como \u00e1ngeles en la nota de estudio, tomaron por esposas a mujeres humanas. Aquellas uniones eran indebidas. El relato menciona a los nefilim y a hombres poderosos cuya fama perdur\u00f3. Jehov\u00e1 declar\u00f3 que no tolerar\u00eda indefinidamente la conducta humana y fij\u00f3 un plazo de 120 a\u00f1os.</p><p>La tierra se llen\u00f3 de violencia. Jehov\u00e1 vio que la maldad no se limitaba a los actos: alcanzaba tambi\u00e9n las intenciones, y le caus\u00f3 profundo pesar. No\u00e9, en cambio, era justo entre sus contempor\u00e1neos y contaba con la aprobaci\u00f3n de Jehov\u00e1. El relato destaca en \u00e9l la misma fidelidad que hab\u00eda distinguido a Enoc.</p><p>Jehov\u00e1 anunci\u00f3 un diluvio y mand\u00f3 a No\u00e9 construir un arca de madera resinosa, con compartimientos, tres niveles y una entrada lateral. Le dio las medidas y le indic\u00f3 que la recubriera de brea por dentro y por fuera. Jehov\u00e1 estableci\u00f3 un pacto con No\u00e9. En el arca se salvar\u00edan No\u00e9, su esposa, sus hijos y sus nueras. No\u00e9 deb\u00eda preservar una pareja de cada clase de animal indicada y reunir alimento para todos.</p><p>No\u00e9 cumpli\u00f3 las instrucciones de Jehov\u00e1. El Diluvio segu\u00eda siendo un anuncio al terminar el cap\u00edtulo. Lo que ya pod\u00eda verse era la obediencia de un hombre que hab\u00eda tomado en serio aquel aviso.</p>",
+        "imagenRuta": "imagenes/dia2_3.png",
+        "imagenPrompt": "Full-color seinen manga illustration, realistic ink linework, cinematic sidelight and subdued wood tones. Wide view of Noah in modest clothing beside a large boxlike wooden ark under construction on dry ground. Show carpentry and timber, not the boarding of people or animals. Reflective and grounded, no flood, no rain, no depiction of Jehovah, no text, no lettering, no speech bubbles, 16:9 aspect ratio."
+      },
+      {
+        "titulo": "Hoja IV \u2014 Reflexi\u00f3n: lo que hacemos con lo que sabemos",
+        "contenido": "<p><strong>1. El enojo no tiene por qu\u00e9 decidir por nosotros.</strong> Jehov\u00e1 habl\u00f3 con Ca\u00edn antes del ataque y le pidi\u00f3 cuentas despu\u00e9s (G\u00e9nesis 4:5\u201315). \u00bfQu\u00e9 puedo hacer cuando noto que mi enojo empieza a dirigir mi respuesta?</p><p><strong>2. La presi\u00f3n del entorno no decide qui\u00e9n voy a ser.</strong> Cr\u00f3nicas conserva los nombres de Enoc y No\u00e9 en la misma l\u00ednea familiar. G\u00e9nesis muestra que ambos fueron fieles a Jehov\u00e1 y que No\u00e9 lo fue en medio de la violencia (G\u00e9nesis 5:21\u201324; 1 Cr\u00f3nicas 1:1\u20134; G\u00e9nesis 6:8\u201312). \u00bfQu\u00e9 decisi\u00f3n me ayudar\u00eda a mantenerme fiel cuando otros toman otro rumbo?</p><p><strong>3. La fe se ve en lo que hacemos.</strong> No\u00e9 obedeci\u00f3 las instrucciones de Jehov\u00e1 antes de ver el Diluvio (G\u00e9nesis 6:13\u201322). \u00bfQu\u00e9 paso concreto puedo dar hoy para demostrar mi confianza en Jehov\u00e1?</p>",
+        "esFinalDeDia": true
+      }
+    ],
+    "fuentes": [
+      {
+        "titulo": "G\u00e9nesis 4:1\u201326 \u2014 Biblia de estudio, JW.ORG",
+        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/4/"
+      },
+      {
+        "titulo": "G\u00e9nesis 5:1\u201332 \u2014 Biblia de estudio, JW.ORG",
+        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/5/"
+      },
+      {
+        "titulo": "1 Cr\u00f3nicas 1:1\u20134 \u2014 Traducci\u00f3n del Nuevo Mundo, JW.ORG",
+        "url": "https://www.jw.org/es/biblioteca/biblia/nwt/libros/1-Cr%C3%B3nicas/1/"
+      },
+      {
+        "titulo": "G\u00e9nesis 6:1\u201322 \u2014 Biblia de estudio, JW.ORG",
+        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/6/"
+      }
+    ]
   }
 ];
