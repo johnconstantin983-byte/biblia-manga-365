@@ -1,7 +1,7 @@
 // Narración original de estudio; no sustituye la lectura del texto bíblico.
 // Guía para las hojas narrativas de futuras jornadas:
 // - Novela épica original en español: paisajes, camino, tensión y tono sereno; sin imitar voces, tramas ni mitologías de otros autores.
-// - Solo hechos de las fuentes registradas (enfoque JW.ORG). Nada de sucesos, doctrinas, magia ni pensamientos inventados como ciertos.
+// - Solo hechos de las fuentes registradas de estudio. Nada de sucesos, doctrinas, magia ni pensamientos inventados como ciertos.
 // - Diálogo bíblico: paráfrasis señalada y con referencia, nunca cita inventada. Palabras de Jehová en discurso indirecto o paráfrasis referenciada; no personificarlo.
 // - Diálogo imaginado: breve, humano e identificado como recreación literaria. No forzarlo donde no hay personajes.
 // - HTML solo p, em, strong; diálogos en párrafos separados. Unas 250–330 palabras por hoja, con un final que invite a continuar.
@@ -31,9 +31,9 @@ const BIBLE_CHRONICLE = [
         "imagenPrompt": "Full-color seinen manga illustration, realistic intricate ink linework, cross-hatching, muted earthy painterly colors and dramatic chiaroscuro. Wide cinematic view of Adam and Eve in simple modest garments walking away from the garden at dusk, shadowed woodland and a distant luminous guarded entrance with a symbolic flame, a small path toward an uncertain landscape, dawn light breaking gently over the horizon as a symbol of hope. Serious, emotionally restrained, reflective. No visible nudity, no human depiction of God, no text, no letters, no speech bubbles, 16:9 aspect ratio."
       },
       {
-        "titulo": "Hoja IV — Reflexión y Enseñanza (Enfoque JW.ORG)",
+        "titulo": "Hoja IV — Reflexión y Enseñanza",
         "esFinalDeDia": true,
-        "contenido": "<p><strong>1. El propósito paradisíaco de la Tierra.</strong> Jehová creó la Tierra para que fuera el hogar de una familia humana feliz y perfecta. Génesis 1:28 y 2:15 explican que los seres humanos debían cuidarla y llenarla. Isaías 45:18 refuerza esa intención. La rebelión no anuló el propósito original.</p><p><strong>2. La cuestión de la soberanía.</strong> Génesis 3:1-6 presenta una objeción al derecho de Jehová de guiar a sus criaturas y un cuestionamiento de su bondad. La confianza en Jehová y la obediencia voluntaria expresan amor y reconocen su legítimo derecho a gobernar. ¿Cómo se refleja esa confianza en nuestras decisiones cotidianas?</p><p><strong>3. La primera profecía: Génesis 3:15.</strong> La descendencia prometida acabaría con la serpiente. En el enfoque de estudio de los testigos de Jehová, la serpiente representa a Satanás y Jesús es la parte principal de la descendencia (Gálatas 3:16; Apocalipsis 12:9). La promesa abre el hilo conductor de la Biblia: el cumplimiento del propósito de Jehová mediante su Reino.</p>"
+        "contenido": "<p><strong>1. El propósito paradisíaco de la Tierra.</strong> Jehová creó la Tierra para que fuera el hogar de una familia humana feliz y perfecta. Génesis 1:28 y 2:15 explican que los seres humanos debían cuidarla y llenarla. Isaías 45:18 refuerza esa intención. La rebelión no anuló el propósito original.</p><p><strong>2. La cuestión de la soberanía.</strong> Génesis 3:1-6 presenta una objeción al derecho de Jehová de guiar a sus criaturas y un cuestionamiento de su bondad. La confianza en Jehová y la obediencia voluntaria expresan amor y reconocen su legítimo derecho a gobernar. ¿Cómo se refleja esa confianza en nuestras decisiones cotidianas?</p><p><strong>3. La primera profecía: Génesis 3:15.</strong> La descendencia prometida acabaría con la serpiente. Al relacionar estos pasajes, la serpiente representa a Satanás y Jesús es la parte principal de la descendencia (Gálatas 3:16; Apocalipsis 12:9). La promesa abre el hilo conductor de la Biblia: el cumplimiento del propósito de Jehová mediante su Reino.</p>"
       }
     ],
     "fuentes": [
@@ -83,19 +83,19 @@ const BIBLE_CHRONICLE = [
     ],
     "fuentes": [
       {
-        "titulo": "G\u00e9nesis 4:1\u201326 \u2014 Biblia de estudio, JW.ORG",
+        "titulo": "G\u00e9nesis 4:1\u201326 \u2014 Biblia de estudio",
         "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/4/"
       },
       {
-        "titulo": "G\u00e9nesis 5:1\u201332 \u2014 Biblia de estudio, JW.ORG",
+        "titulo": "G\u00e9nesis 5:1\u201332 \u2014 Biblia de estudio",
         "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/5/"
       },
       {
-        "titulo": "1 Cr\u00f3nicas 1:1\u20134 \u2014 Traducci\u00f3n del Nuevo Mundo, JW.ORG",
+        "titulo": "1 Cr\u00f3nicas 1:1\u20134 \u2014 Traducci\u00f3n del Nuevo Mundo",
         "url": "https://www.jw.org/es/biblioteca/biblia/nwt/libros/1-Cr%C3%B3nicas/1/"
       },
       {
-        "titulo": "G\u00e9nesis 6:1\u201322 \u2014 Biblia de estudio, JW.ORG",
+        "titulo": "G\u00e9nesis 6:1\u201322 \u2014 Biblia de estudio",
         "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/6/"
       }
     ]
