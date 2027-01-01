@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Biblia Manga 365 · Crónica de la creación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,24 +17,81 @@
 @media(max-width:800px){.layout{grid-template-columns:1fr;padding:16px;gap:16px}.sidebar{position:static;padding:17px}.sidebar .separator{margin:13px 0}.sheet-list{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:20px 16px;gap:10px}.brand strong{font-size:16px}.brand small{font-size:9px;letter-spacing:1px}.edition{display:none}.bookhead,.reader{padding:24px}.pager{padding:16px 20px}.prose{font-size:16px;line-height:1.85}.placeholder{padding:18px}.fineprint{padding:10px 16px 25px}}
 @media(max-width:420px){.bookhead,.reader{padding:20px 17px}.pager{padding:14px 12px;gap:6px}.pager button{font-size:11px;padding:10px 8px}.pager span{font-size:10px}.sheet-list{grid-template-columns:1fr}.sigil{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Acuarela del Génesis */
+:root{--bg:#FFF4E2;--paper:#FFFDF8;--edge:#8A7F6A;--gold:#0B5FA5;--text:#1E1B3A;--muted:#55516E;--sub:#55516E;--green:#0B7A5A;--violet:#5B2A9D;--crimson:#C2264B;--sun:#FFB627;--line:#E8D9BF}
+body{background:radial-gradient(circle at 0 20%,#D9F0FF,transparent 40%),radial-gradient(circle at 100% 70%,#DDF6E8,transparent 40%),var(--bg)}
+button,select{background:#fff;min-height:44px;min-width:44px}
+.topbar{background:linear-gradient(110deg,#0B5FA5,#5B2A9D 60%,#C2264B);border:0;border-radius:0 0 18px 18px}
+.brand strong,.brand small,.edition,.sigil{color:#fff}.brand strong{font-weight:700}.sigil{flex:none;border-color:var(--sun)}
+.layout{grid-template-columns:260px minmax(0,1fr)}
+.sidebar,.book{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 35px #5B2A9D1F}
+.sidebar{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-height:calc(100vh - 48px);overflow:auto}
+.book{overflow:clip;scroll-margin-top:8px}
+.kicker,.art-label,.sources h3{color:var(--violet)}
+#availability{margin-top:6px}
+progress,progress::-webkit-progress-bar{background:#E9E1F5}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--sun),var(--crimson))}
+progress::-moz-progress-bar{background:var(--crimson)}
+.read-btn{background:var(--sun);border-color:#8A5A00;color:var(--text)}
+.read-btn.done{background:var(--green);border-color:var(--green);color:#fff}
+.sheet-list button{min-width:0;overflow-wrap:anywhere}
+.sheet-list button.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.illustration{margin:0;border:0;border-bottom:4px solid;border-image:linear-gradient(90deg,#0B5FA5,#0B7A5A,#FFB627,#C2264B) 1;border-radius:0;background:#E6F3FA}
+.illustration img{background:#E6F3FA}
+.placeholder{min-height:0;background:linear-gradient(135deg,#D9F0FF,#DDF6E8 55%,#F1E4FF)}
+.placeholder pre{background:#fff;color:var(--text);border-color:var(--edge)}
+.bookhead{border-color:var(--line)}.tag{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.bookhead h1{font-weight:700;overflow-wrap:break-word}.epoch{font:italic 400 15px/1.6 var(--serif)}
+.reader h2{font-family:var(--serif);color:var(--gold);overflow-wrap:break-word}
+.prose{color:var(--text);overflow-wrap:break-word}.prose strong{color:var(--green)}.prose p:first-child::first-letter{color:var(--crimson)}
+.sources{border-color:var(--line);overflow-wrap:anywhere}.sources a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.pager{background:#F1EAFB;border-color:#C9BEE0}
+.pager button:last-child{background:var(--crimson);border-color:var(--crimson);color:#fff}
+@media(max-width:800px){
+ html{scroll-padding-bottom:88px}
+ .topbar{padding:10px 16px}.sigil{width:30px;height:30px;font-size:17px}
+ .layout{display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:12px}
+ .layout>*,.sidebar>*{min-width:0}
+ .sidebar{display:contents}
+ .s-day{order:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px}
+ .s-day label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .s-day select{padding:8px;font-size:13px}
+ .s-day .read-btn{margin:0;padding:6px 8px;font-size:12px;line-height:1.3}
+ .s-day .notice{grid-column:1/-1;min-height:0;margin:0}
+ .book{order:1}.s-prog{order:2}.s-sheets{order:3}
+ .s-prog,.s-sheets{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+ .sheet-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+ .bookhead{padding:16px 18px}.bookhead h1{margin:10px 0 6px}
+ .reader{padding:20px 18px 28px}.prose{font-size:17px}
+ .placeholder pre{max-height:6em}
+ .pager{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:10px}
+ .pager button{padding:8px;font-size:13px}
+}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="sigil" aria-hidden="true"><span>✧</span></div><div><strong>Biblia Manga 365</strong><small>Una crónica ilustrada</small></div></div><div class="edition">Lectura cronológica<br>Edición de estudio</div></header>
 <main class="layout">
 <aside class="sidebar" aria-label="Control de lectura">
-  <div class="kicker">Tu recorrido</div><div class="counter"><span id="count">0</span> <small>/ 365 días</small></div>
-  <progress id="progress" value="0" max="365" aria-label="Progreso anual"></progress><div id="percent" class="subtext">0% del recorrido</div>
-  <div class="separator"></div><label for="daySelect">Selecciona una jornada</label><select id="daySelect"></select><div id="availability" class="subtext" style="margin-top:8px"></div>
-  <button class="read-btn" id="markRead" type="button">Marcar día como leído</button>
-  <div id="storageNotice" class="notice" aria-live="polite"></div><div class="separator"></div>
-  <div class="kicker" style="margin-bottom:13px">Hojas de hoy</div><nav class="sheet-list" id="sheetList" aria-label="Hojas del día"></nav>
+  <div class="s-day">
+    <label for="daySelect">Selecciona una jornada</label><select id="daySelect"></select>
+    <button class="read-btn" id="markRead" type="button">Marcar día como leído</button>
+    <div id="storageNotice" class="notice" aria-live="polite"></div>
+  </div>
+  <div class="s-prog">
+    <div class="kicker">Tu recorrido</div><div class="counter"><span id="count">0</span> <small>/ 365 días</small></div>
+    <progress id="progress" value="0" max="365" aria-label="Progreso anual"></progress><div id="percent" class="subtext">0% del recorrido</div>
+    <div id="availability" class="subtext"></div>
+  </div>
+  <div class="s-sheets">
+    <div class="kicker" style="margin-bottom:13px">Hojas de hoy</div><nav class="sheet-list" id="sheetList" aria-label="Hojas del día"></nav>
+  </div>
 </aside>
 <article class="book" aria-labelledby="dayTitle">
+<figure id="illustration" class="illustration" hidden><img id="artImage" alt="" hidden><div id="placeholder" class="placeholder"><span class="art-label">Ilustración pendiente</span><h3>Una ventana a la escena</h3><pre id="imagePrompt" tabindex="0"></pre><button id="copyPrompt" type="button">Copiar prompt</button><div class="notice" id="copyNotice" aria-live="polite"></div></div></figure>
 <header class="bookhead"><div class="meta"><span class="tag" id="dayTag">Día 01</span><span id="citas"></span></div><h1 id="dayTitle"></h1><p id="epoch" class="epoch"></p></header>
 <div class="reader" id="reader">
   <p class="pageflag" id="pageFlag"></p><h2 id="sheetTitle" tabindex="-1"></h2>
-  <figure id="illustration" class="illustration" hidden><img id="artImage" alt="" hidden><div id="placeholder" class="placeholder"><span class="art-label">Ilustración pendiente</span><h3>Una ventana a la escena</h3><pre id="imagePrompt" tabindex="0"></pre><button id="copyPrompt" type="button">Copiar prompt</button><div class="notice" id="copyNotice" aria-live="polite"></div></div></figure>
   <div class="prose" id="content"></div><section class="sources" id="sources" hidden><h3>Fuentes de estudio</h3><ul id="sourceList"></ul></section>
 </div><nav class="pager" aria-label="Navegación por hojas"><button id="prev" type="button">← Hoja anterior</button><span id="position">Hoja 1 de 4</span><button id="next" type="button">Pasar hoja →</button></nav>
 </article>
@@ -93,6 +150,7 @@ $('copyPrompt').addEventListener('click',async()=>{const txt=$('imagePrompt').te
  if(copied){$('copyNotice').textContent='Prompt copiado.'}else{const range=document.createRange();range.selectNodeContents($('imagePrompt'));window.getSelection().removeAllRanges();window.getSelection().addRange(range);$('copyNotice').textContent='Texto seleccionado. Pulsa Ctrl+C o usa Copiar.'}
 });
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'&&!$('prev').disabled){e.preventDefault();$('prev').click()}if(e.key==='ArrowRight'&&!$('next').disabled){e.preventDefault();$('next').click()}});
+['prev','next','sheetList'].forEach(id=>$(id).addEventListener('click',e=>{if(!e.target.closest('button'))return;const book=document.querySelector('.book');if(book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'})}));
 render();
 })();
 </script>
