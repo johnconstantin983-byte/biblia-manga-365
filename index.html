@@ -106,7 +106,7 @@ progress::-moz-progress-bar{background:var(--cyan)}
 </article>
 </main>
 
-<script src="datos.js?v=visual-20270101"></script>
+<script src="datos.js?v=eva-vestuario-20270101"></script>
 <script>
 'use strict';
 (() => {
@@ -138,7 +138,7 @@ function showArt(h){
  const generation=++imageGeneration, fig=$('illustration'), old=$('artImage');old.onload=old.onerror=null;old.removeAttribute('src');old.hidden=true;$('placeholder').hidden=false;$('copyNotice').textContent='';
  if(h.esFinalDeDia||!h.imagenPrompt){fig.hidden=true;return}fig.hidden=false;$('imagePrompt').textContent=h.imagenPrompt;
  const imageURL=String(h.imagenRuta||''); if(!/^imagenes\/dia\d+_\d+\.png$/.test(imageURL))return;
- old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_2.png'||imageURL==='imagenes/dia1_3.png'?'?v=visual-20270101':'');
+ old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_3.png'?'?v=eva-vestuario-20270101':imageURL==='imagenes/dia1_2.png'?'?v=visual-20270101':'');
 }
 function render(focus=false){
  const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();$('sourceList').replaceChildren();$('sources').hidden=true;
