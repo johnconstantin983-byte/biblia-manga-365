@@ -55,7 +55,7 @@ progress::-moz-progress-bar{background:var(--cyan)}
 .pager{background:var(--aqua);border-color:#9ADCE6}
 .pager button:last-child{background:var(--petrol);border-color:var(--petrol);color:#fff}
 @media(max-width:800px){
- html{scroll-padding-bottom:88px}
+ html{scroll-padding-bottom:146px}
  .topbar{padding:12px 16px}.sigil{width:30px;height:30px;font-size:17px}.brand small{font-size:10px}
  .layout{display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:12px}
  .layout>*,.sidebar>*{min-width:0}
@@ -76,10 +76,18 @@ progress::-moz-progress-bar{background:var(--cyan)}
  .pager button{padding:8px;font-size:13px;min-height:48px}
  .pager span{font-size:12px}
 }
+.pager{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.story-pager{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;border-bottom:1px solid #9ADCE6;padding-bottom:9px}
+.story-pager button,.story-pager button:last-child{background:#fff;color:var(--violet);border-color:#9ADCE6;font-weight:600;min-width:0;line-height:1.3}
+.story-pager button:hover:not(:disabled){border-color:var(--violet);background:#f6efff}
+@media(max-width:480px){.story-pager{gap:6px;padding-bottom:6px}.story-pager button,.pager button{font-size:12px;padding:8px 4px;min-height:44px}.pager{gap:5px}.pager span{font-size:11px}}
+.brand{min-width:0}.brand>div:last-child{min-width:0}.brand small{display:block;letter-spacing:.25px;text-transform:none;line-height:1.45;font-size:12px;max-width:560px;margin-top:4px}
+.story-date{font-weight:600;color:var(--violet)}
+@media(max-width:800px){.brand{align-items:flex-start}.brand small{font-size:11px;letter-spacing:0;line-height:1.45}.brand strong{line-height:1.3}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand"><div class="sigil" aria-hidden="true"><span>✧</span></div><div><strong>La Biblia en Manga Seinen</strong><small>Una novela épica ilustrada</small></div></div><div class="edition">Lectura cronológica<br>Edición de estudio</div></header>
+<header class="topbar"><div class="brand"><div class="sigil" aria-hidden="true"><span>✧</span></div><div><strong>La Biblia en Manga Seinen</strong><small>Una lectura completa en un año en el orden en que ocurrieron los hechos.</small></div></div><div class="edition">Lectura cronológica<br>Edición de estudio</div></header>
 <main class="layout">
 <aside class="sidebar" aria-label="Control de lectura">
   <div class="s-day">
@@ -94,16 +102,16 @@ progress::-moz-progress-bar{background:var(--cyan)}
     <div id="availability" class="subtext"></div>
   </div>
   <div class="s-sheets">
-    <div class="kicker" style="margin-bottom:13px">Hojas de hoy</div><nav class="sheet-list" id="sheetList" aria-label="Hojas del día"></nav>
+    <div class="kicker" style="margin-bottom:13px">Hojas del relato</div><nav class="sheet-list" id="sheetList" aria-label="Hojas del día"></nav>
   </div>
 </aside>
 <article class="book" aria-labelledby="dayTitle">
 <figure id="illustration" class="illustration" hidden><img id="artImage" alt="" hidden><div id="placeholder" class="placeholder"><span class="art-label">Ilustración pendiente</span><h3>Una ventana a la escena</h3><pre id="imagePrompt" tabindex="0"></pre><button id="copyPrompt" type="button">Copiar prompt</button><div class="notice" id="copyNotice" aria-live="polite"></div></div></figure>
-<header class="bookhead"><div class="meta"><span class="tag" id="dayTag">Día 01</span><span id="citas"></span></div><h1 id="dayTitle"></h1><p id="epoch" class="epoch"></p></header>
+<header class="bookhead"><div class="meta"><span class="tag" id="dayTag">Día 01</span><time id="dayDate" class="story-date"></time><span id="citas"></span></div><h1 id="dayTitle"></h1><p id="epoch" class="epoch"></p></header>
 <div class="reader" id="reader">
   <p class="pageflag" id="pageFlag"></p><h2 id="sheetTitle" tabindex="-1"></h2>
   <div class="prose" id="content"></div>
-</div><nav class="pager" aria-label="Navegación por hojas"><button id="prev" type="button">← Hoja anterior</button><span id="position">Hoja 1 de 4</span><button id="next" type="button">Pasar hoja →</button></nav>
+</div><nav class="pager" aria-label="Navegación de lectura"><div class="story-pager" role="group" aria-label="Navegación entre relatos"><button id="prevDay" type="button">← Relato anterior</button><button id="nextDay" type="button">Relato siguiente →</button></div><button id="prev" type="button">← Hoja anterior</button><span id="position" aria-live="polite">Hoja 1 de 4</span><button id="next" type="button">Pasar hoja →</button></nav>
 </article>
 </main>
 
@@ -117,6 +125,12 @@ function startReader(){
 const $=id=>document.getElementById(id), MAX=365, KEY='biblia-manga-365:v1';
 const entries=typeof BIBLE_CHRONICLE!=='undefined' && Array.isArray(BIBLE_CHRONICLE)?BIBLE_CHRONICLE:[];
 const days=new Map(entries.filter(d=>Number.isInteger(d.dia)&&d.dia>=1&&d.dia<=MAX&&Array.isArray(d.hojas)&&d.hojas.length).map(d=>[d.dia,d]));
+const publishedDays=[...days.keys()].sort((a,b)=>a-b);
+const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function dateLabel(n){const d=new Date(Date.UTC(2027,0,n));return (d.getUTCDate()===1?'1ro':String(d.getUTCDate()))+' de '+months[d.getUTCMonth()]}
+function dateISO(n){return new Date(Date.UTC(2027,0,n)).toISOString().slice(0,10)}
+const priorDay=()=>publishedDays.filter(n=>n<state.day).at(-1);
+const laterDay=()=>publishedDays.find(n=>n>state.day);
 let state={day:todayNum,sheet:0,read:[],lastVisit:todayKey}, storageOK=true, imageGeneration=0;
 try{const parsed=JSON.parse(localStorage.getItem(KEY)||'{}');if(parsed&&typeof parsed==='object'){
 if(parsed.lastVisit===todayKey){
@@ -136,7 +150,7 @@ function safeHTML(target,markup){
 function refreshProgress(){
  $('count').textContent=state.read.length;$('progress').value=state.read.length;$('percent').textContent=(100*state.read.length/MAX).toFixed(1).replace('.',',')+'% del recorrido';
  $('markRead').disabled=!days.has(state.day);const done=state.read.includes(state.day);$('markRead').textContent=done?'✓ Día leído (desmarcar)':'Marcar día como leído';$('markRead').classList.toggle('done',done);
- for(const opt of $('daySelect').options){const n=Number(opt.value);opt.textContent='Día '+String(n).padStart(3,'0')+(state.read.includes(n)?' · ✓':days.has(n)?' · Disponible':' · Pendiente');}
+ for(const opt of $('daySelect').options){const n=Number(opt.value);opt.textContent='Día '+String(n).padStart(3,'0')+' · '+dateLabel(n)+(state.read.includes(n)?' · ✓':days.has(n)?' · Disponible':' · Pendiente');}
 }
 for(let i=1;i<=MAX;i++){const o=document.createElement('option');o.value=String(i);$('daySelect').append(o)}
 $('availability').textContent=days.size+' de '+MAX+' jornadas disponibles';
@@ -146,31 +160,34 @@ function showArt(h){
  const generation=++imageGeneration, fig=$('illustration'), old=$('artImage');old.onload=old.onerror=null;old.removeAttribute('src');old.hidden=true;$('placeholder').hidden=false;$('copyNotice').textContent='';
  if(h.esFinalDeDia||!h.imagenPrompt){fig.hidden=true;return}fig.hidden=false;$('imagePrompt').textContent=h.imagenPrompt;
  const imageURL=String(h.imagenRuta||''); if(!/^imagenes\/dia\d+_\d+\.png$/.test(imageURL))return;
- old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL+'?v=hiperrealismo-r3-20270102-'+todayKey;
+ old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL+'?v=hiperrealismo-r4-20270102-'+todayKey;
 }
 function render(focus=false){
- const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();
+ const previous=priorDay(),following=laterDay();$('prevDay').disabled=previous===undefined;$('nextDay').disabled=following===undefined;$('prevDay').title=previous===undefined?'No hay relatos anteriores':'Ir al día '+previous;$('nextDay').title=following===undefined?'No hay relatos posteriores publicados':'Ir al día '+following;
+ const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('dayDate').textContent=dateLabel(state.day);$('dayDate').setAttribute('datetime',dateISO(state.day));$('sheetList').replaceChildren();
  if(!d){state.sheet=0;$('citas').textContent='Pendiente de publicación';$('dayTitle').textContent='Jornada en preparación';$('epoch').textContent='El contenido aparecerá al añadir este día a datos.js.';$('sheetTitle').textContent='Todavía no hay hojas';$('pageFlag').textContent='Próximamente';$('content').textContent='Regresa a una jornada disponible. Tu progreso se conserva.';showArt({});$('prev').disabled=$('next').disabled=true;$('position').textContent='Sin hojas';refreshProgress();save();return}
  state.sheet=Math.min(Math.max(state.sheet,0),d.hojas.length-1);const h=d.hojas[state.sheet];
  $('citas').textContent=d.citas;$('dayTitle').textContent=d.titulo;$('epoch').textContent=d.epoca;$('pageFlag').textContent=h.esFinalDeDia?'Reflexión final':'Crónica · Hoja '+(state.sheet+1);$('sheetTitle').textContent=h.titulo;
  safeHTML($('content'),h.contenido);showArt(h);
  d.hojas.forEach((sheet,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' · '+(sheet.esFinalDeDia?'Reflexión':sheet.titulo.split(' — ').slice(1).join(' — ')||sheet.titulo);b.classList.toggle('active',i===state.sheet);if(i===state.sheet)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{state.sheet=i;render(true)});$('sheetList').append(b)});
- $('prev').disabled=state.sheet===0;$('next').disabled=state.sheet===d.hojas.length-1;$('position').textContent='Hoja '+(state.sheet+1)+' de '+d.hojas.length;refreshProgress();save();if(focus)$('sheetTitle').focus({preventScroll:true});
+ $('prev').disabled=state.sheet===0&&previous===undefined;$('next').disabled=state.sheet===d.hojas.length-1&&following===undefined;$('prev').title=state.sheet===0&&previous!==undefined?'Última hoja del relato anterior':'Hoja anterior';$('next').title=state.sheet===d.hojas.length-1&&following!==undefined?'Primera hoja del relato siguiente':'Pasar hoja';$('position').textContent='Hoja '+(state.sheet+1)+' de '+d.hojas.length;refreshProgress();save();if(focus)$('sheetTitle').focus({preventScroll:true});
 }
 $('daySelect').addEventListener('change',()=>{state.day=Number($('daySelect').value);state.sheet=0;$('storageNotice').textContent='';render(true)});
-$('prev').addEventListener('click',()=>{if(state.sheet>0){state.sheet--;render(true)}});
-$('next').addEventListener('click',()=>{const d=days.get(state.day);if(d&&state.sheet<d.hojas.length-1){state.sheet++;render(true)}});
+$('prevDay').addEventListener('click',()=>{const n=priorDay();if(n!==undefined){state.day=n;state.sheet=0;render(true)}});
+$('nextDay').addEventListener('click',()=>{const n=laterDay();if(n!==undefined){state.day=n;state.sheet=0;render(true)}});
+$('prev').addEventListener('click',()=>{if(state.sheet>0){state.sheet--;render(true)}else{const n=priorDay();if(n!==undefined){state.day=n;state.sheet=days.get(n).hojas.length-1;render(true)}}});
+$('next').addEventListener('click',()=>{const d=days.get(state.day);if(d&&state.sheet<d.hojas.length-1){state.sheet++;render(true)}else if(d){const n=laterDay();if(n!==undefined){state.day=n;state.sheet=0;render(true)}}});
 $('markRead').addEventListener('click',()=>{if(!days.has(state.day))return;const i=state.read.indexOf(state.day);if(i>=0)state.read.splice(i,1);else state.read.push(state.day);$('storageNotice').textContent=i>=0?'Día desmarcado.':'¡Jornada registrada!';refreshProgress();save()});
 $('copyPrompt').addEventListener('click',async()=>{const txt=$('imagePrompt').textContent;let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);copied=true}}catch{}
  if(!copied){const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;left:-9999px';document.body.append(t);t.select();try{copied=document.execCommand('copy')}catch{}t.remove()}
  if(copied){$('copyNotice').textContent='Prompt copiado.'}else{const range=document.createRange();range.selectNodeContents($('imagePrompt'));window.getSelection().removeAllRanges();window.getSelection().addRange(range);$('copyNotice').textContent='Texto seleccionado. Pulsa Ctrl+C o usa Copiar.'}
 });
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'&&!$('prev').disabled){e.preventDefault();$('prev').click()}if(e.key==='ArrowRight'&&!$('next').disabled){e.preventDefault();$('next').click()}});
-['prev','next','sheetList'].forEach(id=>$(id).addEventListener('click',e=>{if(!e.target.closest('button'))return;const book=document.querySelector('.book');if(book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'})}));
+['prev','next','prevDay','nextDay','sheetList'].forEach(id=>$(id).addEventListener('click',e=>{if(!e.target.closest('button'))return;const book=document.querySelector('.book');if(book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'})}));
 render();
 }
 const dataScript=document.createElement('script');
-dataScript.src='datos.js?v=titulos-r3-20270102-'+todayKey;
+dataScript.src='datos.js?v=navegacion-20270102-'+todayKey;
 dataScript.onload=startReader;
 dataScript.onerror=startReader;
 document.head.append(dataScript);
