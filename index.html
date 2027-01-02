@@ -160,7 +160,7 @@ function showArt(h){
  const generation=++imageGeneration, fig=$('illustration'), old=$('artImage');old.onload=old.onerror=null;old.removeAttribute('src');old.hidden=true;$('placeholder').hidden=false;$('copyNotice').textContent='';
  if(h.esFinalDeDia||!h.imagenPrompt){fig.hidden=true;return}fig.hidden=false;$('imagePrompt').textContent=h.imagenPrompt;
  const imageURL=String(h.imagenRuta||''); if(!/^imagenes\/dia\d+_\d+\.png$/.test(imageURL))return;
- old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL+'?v=hiperrealismo-r4-20270102-'+todayKey;
+ old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL+'?v=hiperrealismo-r5-20270102-'+todayKey;
 }
 function render(focus=false){
  const previous=priorDay(),following=laterDay();$('prevDay').disabled=previous===undefined;$('nextDay').disabled=following===undefined;$('prevDay').title=previous===undefined?'No hay relatos anteriores':'Ir al día '+previous;$('nextDay').title=following===undefined?'No hay relatos posteriores publicados':'Ir al día '+following;
@@ -187,7 +187,7 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPU
 render();
 }
 const dataScript=document.createElement('script');
-dataScript.src='datos.js?v=navegacion-20270102-'+todayKey;
+dataScript.src='datos.js?v=navegacion-r2-20270102-'+todayKey;
 dataScript.onload=startReader;
 dataScript.onerror=startReader;
 document.head.append(dataScript);
