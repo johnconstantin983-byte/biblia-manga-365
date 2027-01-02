@@ -83,6 +83,7 @@ progress::-moz-progress-bar{background:var(--cyan)}
 <main class="layout">
 <aside class="sidebar" aria-label="Control de lectura">
   <div class="s-day">
+    <button id="todayRead" class="read-btn" type="button" style="grid-column:1/-1;margin:0 0 10px">Lectura de hoy</button>
     <label for="daySelect">Selecciona una jornada</label><select id="daySelect"></select>
     <button class="read-btn" id="markRead" type="button">Marcar día como leído</button>
     <div id="storageNotice" class="notice" aria-live="polite"></div>
@@ -106,17 +107,22 @@ progress::-moz-progress-bar{background:var(--cyan)}
 </article>
 </main>
 
-<script src="datos.js?v=eva-vestuario-20270101"></script>
 <script>
 'use strict';
 (() => {
+const clockParts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Cancun',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+const todayKey=clockParts.year+'-'+clockParts.month+'-'+clockParts.day;
+const todayNum=Math.min(365,Math.max(1,Math.floor((Date.UTC(+clockParts.year,+clockParts.month-1,+clockParts.day)-Date.UTC(2027,0,1))/86400000)+1));
+function startReader(){
 const $=id=>document.getElementById(id), MAX=365, KEY='biblia-manga-365:v1';
 const entries=typeof BIBLE_CHRONICLE!=='undefined' && Array.isArray(BIBLE_CHRONICLE)?BIBLE_CHRONICLE:[];
 const days=new Map(entries.filter(d=>Number.isInteger(d.dia)&&d.dia>=1&&d.dia<=MAX&&Array.isArray(d.hojas)&&d.hojas.length).map(d=>[d.dia,d]));
-let state={day:1,sheet:0,read:[]}, storageOK=true, imageGeneration=0;
+let state={day:todayNum,sheet:0,read:[],lastVisit:todayKey}, storageOK=true, imageGeneration=0;
 try{const parsed=JSON.parse(localStorage.getItem(KEY)||'{}');if(parsed&&typeof parsed==='object'){
+if(parsed.lastVisit===todayKey){
 if(Number.isInteger(parsed.day)&&parsed.day>=1&&parsed.day<=MAX)state.day=parsed.day;
 if(Number.isInteger(parsed.sheet)&&parsed.sheet>=0)state.sheet=parsed.sheet;
+}
 if(Array.isArray(parsed.read))state.read=[...new Set(parsed.read.filter(n=>Number.isInteger(n)&&days.has(n)))];
 }}catch{storageOK=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}if(!storageOK)$('storageNotice').textContent='El navegador no permite guardar el progreso local.'}
@@ -134,11 +140,13 @@ function refreshProgress(){
 }
 for(let i=1;i<=MAX;i++){const o=document.createElement('option');o.value=String(i);$('daySelect').append(o)}
 $('availability').textContent=days.size+' de '+MAX+' jornadas disponibles';
+$('todayRead').textContent='📖 Lectura de hoy · Día '+String(todayNum).padStart(2,'0');
+$('todayRead').addEventListener('click',()=>{state.day=todayNum;state.sheet=0;render(true)});
 function showArt(h){
  const generation=++imageGeneration, fig=$('illustration'), old=$('artImage');old.onload=old.onerror=null;old.removeAttribute('src');old.hidden=true;$('placeholder').hidden=false;$('copyNotice').textContent='';
  if(h.esFinalDeDia||!h.imagenPrompt){fig.hidden=true;return}fig.hidden=false;$('imagePrompt').textContent=h.imagenPrompt;
  const imageURL=String(h.imagenRuta||''); if(!/^imagenes\/dia\d+_\d+\.png$/.test(imageURL))return;
- old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_3.png'?'?v=eva-vestuario-20270101':imageURL==='imagenes/dia1_2.png'?'?v=visual-20270101':'');
+ old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_3.png'?'?v=eva-vestuario-20270101':imageURL==='imagenes/dia1_2.png'?'?v=visual-20270101':'?v='+todayKey+'-ilustrada');
 }
 function render(focus=false){
  const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();
@@ -160,6 +168,12 @@ $('copyPrompt').addEventListener('click',async()=>{const txt=$('imagePrompt').te
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft'&&!$('prev').disabled){e.preventDefault();$('prev').click()}if(e.key==='ArrowRight'&&!$('next').disabled){e.preventDefault();$('next').click()}});
 ['prev','next','sheetList'].forEach(id=>$(id).addEventListener('click',e=>{if(!e.target.closest('button'))return;const book=document.querySelector('.book');if(book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'})}));
 render();
+}
+const dataScript=document.createElement('script');
+dataScript.src='datos.js?v=dialogos-20270102-'+todayKey;
+dataScript.onload=startReader;
+dataScript.onerror=startReader;
+document.head.append(dataScript);
 })();
 </script>
 </body>
