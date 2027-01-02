@@ -40,20 +40,7 @@ const BIBLE_CHRONICLE = [
         "contenido": "<p><strong>1. El propósito paradisíaco de la Tierra.</strong> Jehová creó la Tierra para que fuera el hogar de una familia humana feliz y perfecta. Génesis 1:28 y 2:15 explican que los seres humanos debían cuidarla y llenarla. Isaías 45:18 refuerza esa intención. La rebelión no anuló el propósito original.</p><p><strong>2. La cuestión de la soberanía.</strong> Génesis 3:1-6 presenta una objeción al derecho de Jehová de guiar a sus criaturas y un cuestionamiento de su bondad. La confianza en Jehová y la obediencia voluntaria expresan amor y reconocen su legítimo derecho a gobernar. ¿Cómo se refleja esa confianza en nuestras decisiones cotidianas?</p><p><strong>3. La primera profecía: Génesis 3:15.</strong> La descendencia prometida acabaría con la serpiente. Al relacionar estos pasajes, la serpiente representa a Satanás y Jesús es la parte principal de la descendencia (Gálatas 3:16; Apocalipsis 12:9). La promesa abre el hilo conductor de la Biblia: el cumplimiento del propósito de Jehová mediante su Reino.</p>"
       }
     ],
-    "fuentes": [
-      {
-        "titulo": "Génesis: texto y contenido de los capítulos 1–3",
-        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/"
-      },
-      {
-        "titulo": "Génesis, Libro de",
-        "url": "https://wol.jw.org/es/wol/d/r4/lp-s/1200011613"
-      },
-      {
-        "titulo": "El tema principal de la Biblia",
-        "url": "https://www.jw.org/es/biblioteca/libros/Apocalipsis-se-acerca-su-magn%C3%ADfica-culminaci%C3%B3n/El-tema-principal-de-la-Biblia/"
-      }
-    ]
+    "fuentes": []
   },
   {
     "dia": 2,
@@ -85,23 +72,6 @@ const BIBLE_CHRONICLE = [
         "esFinalDeDia": true
       }
     ],
-    "fuentes": [
-      {
-        "titulo": "G\u00e9nesis 4:1\u201326 \u2014 Biblia de estudio",
-        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/4/"
-      },
-      {
-        "titulo": "G\u00e9nesis 5:1\u201332 \u2014 Biblia de estudio",
-        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/5/"
-      },
-      {
-        "titulo": "1 Cr\u00f3nicas 1:1\u20134 \u2014 Traducci\u00f3n del Nuevo Mundo",
-        "url": "https://www.jw.org/es/biblioteca/biblia/nwt/libros/1-Cr%C3%B3nicas/1/"
-      },
-      {
-        "titulo": "G\u00e9nesis 6:1\u201322 \u2014 Biblia de estudio",
-        "url": "https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/G%C3%A9nesis/6/"
-      }
-    ]
+    "fuentes": []
   }
 ];

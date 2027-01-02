@@ -101,7 +101,7 @@ progress::-moz-progress-bar{background:var(--cyan)}
 <header class="bookhead"><div class="meta"><span class="tag" id="dayTag">Día 01</span><span id="citas"></span></div><h1 id="dayTitle"></h1><p id="epoch" class="epoch"></p></header>
 <div class="reader" id="reader">
   <p class="pageflag" id="pageFlag"></p><h2 id="sheetTitle" tabindex="-1"></h2>
-  <div class="prose" id="content"></div><section class="sources" id="sources" hidden><h3>Fuentes de estudio</h3><ul id="sourceList"></ul></section>
+  <div class="prose" id="content"></div>
 </div><nav class="pager" aria-label="Navegación por hojas"><button id="prev" type="button">← Hoja anterior</button><span id="position">Hoja 1 de 4</span><button id="next" type="button">Pasar hoja →</button></nav>
 </article>
 </main>
@@ -141,13 +141,12 @@ function showArt(h){
  old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_3.png'?'?v=eva-vestuario-20270101':imageURL==='imagenes/dia1_2.png'?'?v=visual-20270101':'');
 }
 function render(focus=false){
- const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();$('sourceList').replaceChildren();$('sources').hidden=true;
+ const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();
  if(!d){state.sheet=0;$('citas').textContent='Pendiente de publicación';$('dayTitle').textContent='Jornada en preparación';$('epoch').textContent='El contenido aparecerá al añadir este día a datos.js.';$('sheetTitle').textContent='Todavía no hay hojas';$('pageFlag').textContent='Próximamente';$('content').textContent='Regresa a una jornada disponible. Tu progreso se conserva.';showArt({});$('prev').disabled=$('next').disabled=true;$('position').textContent='Sin hojas';refreshProgress();save();return}
  state.sheet=Math.min(Math.max(state.sheet,0),d.hojas.length-1);const h=d.hojas[state.sheet];
  $('citas').textContent=d.citas;$('dayTitle').textContent=d.titulo;$('epoch').textContent=d.epoca;$('pageFlag').textContent=h.esFinalDeDia?'Reflexión final':'Crónica · Hoja '+(state.sheet+1);$('sheetTitle').textContent=h.titulo;
  safeHTML($('content'),h.contenido);showArt(h);
  d.hojas.forEach((sheet,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' · '+(sheet.esFinalDeDia?'Reflexión':sheet.titulo.split(' — ').slice(1).join(' — ')||sheet.titulo);b.classList.toggle('active',i===state.sheet);if(i===state.sheet)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{state.sheet=i;render(true)});$('sheetList').append(b)});
- if(h.esFinalDeDia&&Array.isArray(d.fuentes)){for(const f of d.fuentes){try{const url=new URL(f.url);if(url.protocol!=='https:'||!['www.jw.org','wol.jw.org','jw.org'].includes(url.hostname))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=f.titulo;li.append(a);$('sourceList').append(li)}catch{}}$('sources').hidden=!$('sourceList').children.length}
  $('prev').disabled=state.sheet===0;$('next').disabled=state.sheet===d.hojas.length-1;$('position').textContent='Hoja '+(state.sheet+1)+' de '+d.hojas.length;refreshProgress();save();if(focus)$('sheetTitle').focus({preventScroll:true});
 }
 $('daySelect').addEventListener('change',()=>{state.day=Number($('daySelect').value);state.sheet=0;$('storageNotice').textContent='';render(true)});
