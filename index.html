@@ -146,7 +146,7 @@ function showArt(h){
  const generation=++imageGeneration, fig=$('illustration'), old=$('artImage');old.onload=old.onerror=null;old.removeAttribute('src');old.hidden=true;$('placeholder').hidden=false;$('copyNotice').textContent='';
  if(h.esFinalDeDia||!h.imagenPrompt){fig.hidden=true;return}fig.hidden=false;$('imagePrompt').textContent=h.imagenPrompt;
  const imageURL=String(h.imagenRuta||''); if(!/^imagenes\/dia\d+_\d+\.png$/.test(imageURL))return;
- old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL + (imageURL==='imagenes/dia1_3.png'?'?v=eva-vestuario-20270101':imageURL==='imagenes/dia1_2.png'?'?v=visual-20270101':'?v='+todayKey+'-ilustrada');
+ old.alt='Ilustración de '+h.titulo;old.onload=()=>{if(generation!==imageGeneration)return;old.hidden=false;$('placeholder').hidden=true};old.onerror=()=>{if(generation!==imageGeneration)return;old.hidden=true;$('placeholder').hidden=false};old.src=imageURL+'?v=hiperrealismo-20270102-'+todayKey;
 }
 function render(focus=false){
  const d=days.get(state.day);$('daySelect').value=String(state.day);$('dayTag').textContent='Día '+String(state.day).padStart(2,'0');$('sheetList').replaceChildren();
@@ -170,7 +170,7 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPU
 render();
 }
 const dataScript=document.createElement('script');
-dataScript.src='datos.js?v=dialogos-20270102-'+todayKey;
+dataScript.src='datos.js?v=hiperrealismo-20270102-'+todayKey;
 dataScript.onload=startReader;
 dataScript.onerror=startReader;
 document.head.append(dataScript);
